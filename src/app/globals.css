@@ -10,6 +10,23 @@ body{
   overflow: hidden;
     background-color: #FD2C2A;
 }
+.cards {
+
+display: flex;
+flex-direction: column;
+
+  height: auto;    /* parent height */
+}
+
+.cardstic {
+ 
+  width: 300px;
+  height: 400px;
+  background: white;
+  border-radius: 20px;
+}
+
+
 .anton-regular {
   font-family: "Anton", sans-serif;
   font-weight: 400;

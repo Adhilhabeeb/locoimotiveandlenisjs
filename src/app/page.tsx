@@ -6,6 +6,8 @@ import Canvass from "@/app/Componets/Canvas";
 import gsap  from "gsap";
 import { useGSAP } from '@gsap/react';
 import Lenis from 'lenis'
+
+import img from "../../public/next.svg"
 import { useCallback, useEffect, useRef, useState } from "react";
 import Page22 from "@/app/Componets/page2";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -63,6 +65,54 @@ gsap.ticker.lagSmoothing(0);
 lenis.on("scroll", ScrollTrigger.update);
 
 
+let  cardstics=document.querySelectorAll(".cardstic");
+let cards:HTMLElement[] = gsap.utils.toArray(".cardstic");
+// ScrollTrigger.create({
+//   trigger: ".cards",
+//   pin: true
+// });
+
+cards.forEach((el,i)=>{
+
+if(i<cards.length-1){
+    gsap.to(el,{
+    
+    scale:0.5,duration:1,
+    scrollTrigger:{
+      trigger:el,
+      start:"top+=100 40%",
+      end:"bottom 15%",
+      markers:true,scrub:true,
+      endTrigger:cards[cards.length-2],
+      pin:true,
+      pinSpacing:false
+      
+    }
+  })
+}else{
+  ScrollTrigger.create({  trigger:el,
+      start:"top+=100 40%",
+      end:"bottom 15%",
+      markers:true,scrub:true,
+      endTrigger:cards[cards.length-2],
+      pin:true,
+      pinSpacing:false})
+}
+
+})
+
+
+
+// ScrollTrigger.create({
+//   trigger: ".cardccontainer",
+//   start: "top top",
+//   end: "+=2000",
+//   pin: ".cardccontainer",
+//   pinSpacing: true,
+//   markers: true
+// });
+
+
 
 let frgs = gsap.utils.toArray(".fr");
 let srgs = gsap.utils.toArray(".sr");
@@ -106,7 +156,7 @@ let timelitext=gsap.timeline(
     start: "top 90%",
     end: "bottom 40%",
     scrub: true,
-    markers: true
+    // markers: true
   }}
 )
 
@@ -302,7 +352,24 @@ console.log(ANIMATIOCIRCLE.current)
 </div>
 
 </section>
-<section className="w-full min-h-screen relative bg-green-500 p-8">
+{/* <section className="w-full min-h-[200vh] flex flex-col items-center bg-green-500 p-8"> 
+  <div className="cardstic w-3xs flex flex-col h-[400px] sticky top-10 gap-y-3 bg-amber-100 mb-10">
+    <img src="/ima.jpeg" alt="" className="w-full h-[200px]" />
+    <p>hello</p>
+  </div>
+</section> */}
+<section className="w-full bord bg-blue-300  pb-[15vh]  h-auto flex justify-center items-center">
+ <section className="cards      pb-[15vh] ">
+  <div className="cardstic">Card 1</div>
+  <div className="cardstic">Card 2</div>
+  <div className="cardstic">Card 3</div>
+  <div className="cardstic">Card 4</div>
+</section>
+
+</section>
+
+
+<section className="w-full min-h-screen  bg-green-500 p-8">
   <div className="grid grid-cols-8    bg-yellow-50   grid-rows-10" id="maindivgr" style={{ gridAutoRows: "minmax(200px, auto)" }}>
     { Array.from({ length: 40 }).map((_, index) => {
       const randomRow = Math.floor(Math.random() * 20);
@@ -334,6 +401,9 @@ console.log(ANIMATIOCIRCLE.current)
   <div className="absolute top-0 left-0 w-full h-full  text-5xl font-medium">hloo
       </div>
 </section>
+
+
+
     </div>
       
   );

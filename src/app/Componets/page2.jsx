@@ -10,12 +10,12 @@ function Page22() {
  
   
 
-<div class="relative w-[300vw]">
+<div className="relative w-[300vw]">
   <div
     data-scroll
     data-scroll-speed="30" 
     data-scroll-direction="horizontal"
-    class="absolute left-[30vw]"
+    className="absolute left-[30vw]"
   >
 
     LONG MOVING TEXT
